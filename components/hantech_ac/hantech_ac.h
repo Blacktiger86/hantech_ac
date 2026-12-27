@@ -19,7 +19,7 @@ static const char *const TAG = "hantech_ac";
 static const uint8_t V_CODES[] = {0x00, 0x08, 0x10, 0x18, 0x01, 0x03, 0x05};
 static const uint8_t H_CODES[] = {0x00, 0x08, 0x10, 0x18, 0x20, 0x01, 0x03, 0x05};
 
-static const char *const FANS[] = {"Auto", "Stumm", "5%", "25%", "50%", "75%", "90%", "Turbo"};
+static const char *const FANS[] = {"Automatik", "Stumm", "5%", "25%", "50%", "75%", "90%", "Turbo"};
 static const uint8_t FAN_F10[] = {0x00, 0x02, 0x02, 0x06, 0x03, 0x07, 0x05, 0x05};
 static const uint8_t FAN_F8[] = {0x00, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x40};
 
@@ -70,8 +70,8 @@ class HantechClimate : public climate::Climate, public Component, public uart::U
   }
 
   void setup() override {
-    this->set_supported_custom_fan_modes({"Auto", "Stumm", "5%", "25%", "50%", "75%", "90%", "Turbo"});
-    this->set_custom_fan_mode_("Auto");
+    this->set_supported_custom_fan_modes({"Automatik", "Stumm", "5%", "25%", "50%", "75%", "90%", "Turbo"});
+    this->set_custom_fan_mode_("Automatik");
     this->mode = climate::CLIMATE_MODE_OFF;
     this->target_temperature = 22;
     if (this->sensor_ != nullptr) {
